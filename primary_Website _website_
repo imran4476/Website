@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎁 Special Gift</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ff3b3b;
+      transition: background 0.5s;
+    }
+
+    .screen {
+      background: white;
+      padding: 25px;
+      width: 300px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .gift {
+      width: 130px;
+      height: 130px;
+      background: red;
+      margin: 20px auto;
+      border-radius: 15px;
+      cursor: pointer;
+      animation: shake 1s infinite;
+      position: relative;
+    }
+
+    .gift::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 20px;
+      background: gold;
+      top: 55px;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .info {
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #6a0dad;
+      color: white;
+      font-size: 16px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="screen">
+  <h2 id="title">❌ Don't Touch</h2>
+
+  <div class="gift" id="gift"></div>
+
+  <p class="info">Clicks: <span id="clicks">0</span></p>
+  <p class="info">Time: <span id="time">0</span> sec</p>
+
+  <button id="openBtn" class="hidden">🎁 Open Gift</button>
+</div>
+
+<script>
+  let clicks = 0;
+  let seconds = 0;
+  let started = false;
+
+  const title = document.getElementById("title");
+  const gift = document.getElementById("gift");
+  const clickText = document.getElementById("clicks");
+  const timeText = document.getElementById("time");
+  const openBtn = document.getElementById("openBtn");
+
+  // Timer
+  setInterval(() => {
+    if (started) {
+      seconds++;
+      timeText.innerText = seconds;
+    }
+  }, 1000);
+
+  // Gift click
+  gift.addEventListener("click", () => {
+    if (!started) started = true;
+
+    clicks++;
+    clickText.innerText = clicks;
+
+    if (clicks === 5) {
+      document.body.style.background = "#8e44ad";
+      title.innerText = "⚠️ Still Don't Touch";
+    }
+
+    if (clicks === 10) {
+      document.body.style.background = "#ff69b4";
+      title.innerText = "✅ Press to Open";
+      gift.style.animation = "none";
+      openBtn.classList.remove("hidden");
+    }
+  });
+
+  // Final result
+  openBtn.addEventListener("click", () => {
+    title.innerHTML = `
+      💖 Your journey took<br>
+      <b>${clicks} clicks</b> and <b>${seconds} seconds</b>
+    `;
+    gift.style.background = "#ffc0cb";
+  });
+</script>
+
+</body>
+</html>
